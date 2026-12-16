@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A dark, gold-accented website and working catalogue for a Nigerian music company with a label, a recording studio in Abuja and a rights platform. Visitors browse an artiste profile, open song records with release status, credits, permissions and a sample royalty statement, and switch between team, artiste and buyer views. Buyers can request a song, a booking or a campaign, which lands in the team's work queue.">
 <meta name="description" content="Give DX your music once. DX organises it, releases it, accounts for what it earns and takes it to the people who want to use it.">
 <meta name="theme-color" content="#100F0E">
+<link rel="icon" href="img/dx-logo.png">
 <meta property="og:title" content="DX Music International">
 <meta property="og:description" content="Africa makes the music. Now it owns the business. Studio, rights, release and royalties, built in Abuja.">
 <meta property="og:type" content="website">
@@ -1022,21 +1023,21 @@ const SND = (() => {
 
   function noise(c){ if (noiseBuf && noiseBuf.sampleRate === c.sampleRate) return noiseBuf; const b = c.createBuffer(1, c.sampleRate, c.sampleRate), d = b.getChannelData(0); let s = 7; for (let i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = s / 1073741823.5 - 1; } return (noiseBuf = b); }
   function env(c, g, t, a, peak, dec){ g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
-  function kick(c, o, t, v){ const os = c.createOscillator(), g = c.createGain(); os.frequency.setValueAtTime(150, t); os.frequency.exponentialRampToValueAtTime(42, t + .13); env(c, g, t, .003, .9 * v, .34); os.connect(g).connect(o); os.start(t); os.stop(t + .4); }
+  function kick(c, o, t, v){ const os = c.createOscillator(), g = c.createGain(); os.frequency.setValueAtTime(150, t); os.frequency.exponentialRampToValueAtTime(42, t + .13); env(c, g, t, .003, .9 * v, .34); os.connect(g).connect(o); os.start(t); os.stop(t + .4); const o4 = c.createOscillator(), g4 = c.createGain(); o4.type = 'triangle'; o4.frequency.setValueAtTime(320, t); o4.frequency.exponentialRampToValueAtTime(140, t + .05); env(c, g4, t, .001, .35 * v, .07); o4.connect(g4).connect(o); o4.start(t); o4.stop(t + .12); }
   function logd(c, o, t, m){ const f = mf(m), os = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), sh = c.createWaveShaper(), lp = c.createBiquadFilter();
     const cur = new Float32Array(256); for (let i = 0; i < 256; i++) { const x = i / 128 - 1; cur[i] = Math.tanh(x * 2.4); } sh.curve = cur;
     os.type = 'sine'; os2(o2, 'triangle'); os.frequency.setValueAtTime(f * 2.2, t); os.frequency.exponentialRampToValueAtTime(f, t + .06); o2.frequency.setValueAtTime(f * 2.01, t);
-    lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(220, t + .3);
-    const g2 = c.createGain(); g2.gain.value = .18; o2.connect(g2).connect(sh);
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(1800, t); lp.frequency.exponentialRampToValueAtTime(380, t + .3);
+    const g2 = c.createGain(); g2.gain.value = .5; o2.connect(g2).connect(sh);
     env(c, g, t, .004, .62, .42); os.connect(sh); sh.connect(lp).connect(g).connect(o); os.start(t); o2.start(t); os.stop(t + .5); o2.stop(t + .5); }
   function os2(o, type){ o.type = type; }
   function hit(c, o, t, f, q, peak, dec, type){ const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = noise(c); fl.type = type; fl.frequency.value = f; fl.Q.value = q; env(c, g, t, .001, peak, dec); s.connect(fl).connect(g).connect(o); s.start(t, Math.random() * .5, dec + .05); }
   function clap(c, o, t){ [0, .011, .022].forEach((d, i) => hit(c, o, t + d, 1600, 1.2, i === 2 ? .42 : .25, i === 2 ? .16 : .02, 'bandpass')); }
-  function stab(c, o, t, notes, v){ const lp = c.createBiquadFilter(), g = c.createGain(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(700, t + .3); env(c, g, t, .006, .085 * v, .42); lp.connect(g).connect(o);
+  function stab(c, o, t, notes, v){ const lp = c.createBiquadFilter(), g = c.createGain(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(4200, t); lp.frequency.exponentialRampToValueAtTime(1100, t + .3); env(c, g, t, .006, .11 * v, .42); lp.connect(g).connect(o);
     notes.forEach((m, i) => { const os = c.createOscillator(); os.type = i % 2 ? 'triangle' : 'sawtooth'; os.frequency.value = mf(m); os.detune.value = (i - 2) * 4; os.connect(lp); os.start(t); os.stop(t + .5); }); }
   function pad(c, o, t, notes, dur){ const lp = c.createBiquadFilter(), g = c.createGain(); lp.type = 'lowpass'; lp.frequency.value = 900; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(.032, t + .5); g.gain.setValueAtTime(.032, t + dur - .35); g.gain.linearRampToValueAtTime(0.0001, t + dur); lp.connect(g).connect(o);
     notes.forEach((m, i) => [-7, 7].forEach(dt => { const os = c.createOscillator(); os.type = 'sawtooth'; os.frequency.value = mf(m - 12 * (i === 0)); os.detune.value = dt; os.connect(lp); os.start(t); os.stop(t + dur + .05); })); }
-  function pluck(c, o, t, m){ const os = c.createOscillator(), g = c.createGain(); os.type = 'sine'; os.frequency.value = mf(m); const o3 = c.createOscillator(); o3.type = 'sine'; o3.frequency.value = mf(m) * 3.01; const g3 = c.createGain(); g3.gain.value = .3; o3.connect(g3).connect(g); env(c, g, t, .003, .11, .28); os.connect(g).connect(o); os.start(t); o3.start(t); os.stop(t + .35); o3.stop(t + .35); }
+  function pluck(c, o, t, m){ const os = c.createOscillator(), g = c.createGain(); os.type = 'sine'; os.frequency.value = mf(m); const o3 = c.createOscillator(); o3.type = 'sine'; o3.frequency.value = mf(m) * 3.01; const g3 = c.createGain(); g3.gain.value = .3; o3.connect(g3).connect(g); env(c, g, t, .003, .16, .32); os.connect(g).connect(o); os.start(t); o3.start(t); os.stop(t + .35); o3.stop(t + .35); }
 
   function step(c, o, i, t){
     const s = i % LEN, inBar = s % 16, bar = Math.floor(s / 16), s2 = s % 32;
@@ -1047,17 +1048,23 @@ const SND = (() => {
     LOG.forEach(([st, m]) => { if (st === s2) logd(c, o, t, m); });
     if (STAB.includes(inBar)) stab(c, o, t, CH[bar], inBar === 0 ? 1 : .75);
     if (inBar === 0) pad(c, o, t, CH[bar], 16 * STEP);
-    if (bar % 2 === 1) MEL.forEach(([st, m]) => { if (st === inBar) pluck(c, o, t, m); });
+    if (bar % 2 === 1 || inBar >= 8) MEL.forEach(([st, m]) => { if (st === inBar) pluck(c, o, t, m); });
   }
-  function chain(c){ const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2; const g = c.createGain(); g.gain.value = .62; comp.connect(g); return [comp, g]; }
+  function chain(c){ const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2; const g = c.createGain(); g.gain.value = .95; comp.connect(g); return [comp, g]; }
 
   function sched(){ while (nextTime < ctx.currentTime + .14) { step(ctx, out, nextStep, nextTime); nextStep++; nextTime += STEP; } }
   S.start = () => {
     if (window.__vtOn) { S.on = true; t0 = window.__vt / 1000; return; }
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    unlockMedia();
     if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); const [comp, g] = chain(ctx); an = ctx.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = .78; g.connect(an); an.connect(ctx.destination); out = comp; }
     ctx.resume(); S.on = true; S.real = true; nextStep = 0; nextTime = ctx.currentTime + .06; t0 = nextTime; sched(); timer = setInterval(sched, 25);
   };
-  S.stop = () => { S.on = false; S.real = false; clearInterval(timer); if (ctx) ctx.suspend(); };
+  function unlockMedia(){ try { if (!S.el) { const sr = 8000, n = sr / 2, ab = new ArrayBuffer(44 + n * 2), v = new DataView(ab), w = (o, x) => [...x].forEach((ch, k) => v.setUint8(o + k, ch.charCodeAt(0)));
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      S.el = new Audio(URL.createObjectURL(new Blob([ab], { type:'audio/wav' }))); S.el.loop = true; S.el.setAttribute('playsinline', ''); }
+    S.el.play().catch(() => {}); } catch (e) {} }
+  S.stop = () => { if (S.el) S.el.pause(); S.on = false; S.real = false; clearInterval(timer); if (ctx) ctx.suspend(); };
   S.toggle = () => (S.on ? S.stop() : S.start(), S.on);
   S.time = () => !S.on ? -1 : (window.__vtOn ? window.__vt / 1000 - t0 : ctx.currentTime - t0);
   /* Envelopes from the pattern itself, so the visuals stay locked to the groove even when recorded */
