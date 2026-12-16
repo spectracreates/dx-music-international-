@@ -227,10 +227,13 @@ footer img{height:30px;width:auto;opacity:.8}
 .x-photo{position:absolute;top:64px;right:0;height:calc(100% - 64px);aspect-ratio:540/840;max-width:none;z-index:-3}
 .x-photo img,.x-photo video{width:100%;height:100%;object-fit:cover;filter:brightness(.82) contrast(1.06) saturate(.95);display:block}
 .x-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100F0E 0%,rgba(16,15,14,.6) 22%,rgba(16,15,14,0) 48%),linear-gradient(0deg,#100F0E 0%,rgba(16,15,14,0) 38%)}
+.x-bg{position:absolute;inset:0;z-index:-3}.x-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.32) saturate(.7) blur(2px);transform:scale(1.04)}.x-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100F0E 8%,rgba(16,15,14,.55) 50%,rgba(16,15,14,.35)),linear-gradient(0deg,#100F0E 2%,rgba(16,15,14,0) 40%)}
+.x-brand{position:absolute;right:max(3vw,calc((100vw - var(--wrap))/2 - 20px));top:calc(42% + 20px);transform:translateY(-50%);width:min(29vw,56vh);aspect-ratio:1;display:grid;place-items:center;z-index:-1;pointer-events:none}
+.x-brand img{width:52%;height:auto;filter:drop-shadow(0 10px 40px rgba(0,0,0,.6));opacity:0;animation:fadeIn 1.2s .3s var(--ease-out) forwards}
 .x-stage::before{content:"";position:absolute;inset:0;z-index:-4;background:radial-gradient(70% 60% at 70% 30%,#2a2622 0%,#100F0E 70%)}
 #viz{position:absolute;inset:0;width:100%;height:100%;z-index:-2;mix-blend-mode:screen;pointer-events:none}
-.x-stage-in{position:relative;width:100%;padding-top:140px;padding-bottom:clamp(40px,7vh,84px)}
-.x-h1{font-stretch:118%;font-weight:900;font-size:clamp(46px,8.4vw,128px);line-height:.9;letter-spacing:-.035em;text-transform:none;max-width:9.5em}
+.x-stage-in{position:relative;width:100%;padding-top:120px;padding-bottom:clamp(40px,7vh,84px)}
+.x-h1{font-stretch:118%;font-weight:900;font-size:clamp(40px,5.6vw,92px);line-height:.9;letter-spacing:-.035em;text-transform:none;max-width:9.5em}
 .x-h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
 .x-h1 .ln>span{display:block;transform:translateY(105%);animation:lnUp .9s var(--ease-out) forwards}
 .x-h1 .ln:nth-child(2)>span{animation-delay:.08s}.x-h1 .ln:nth-child(3)>span{animation-delay:.16s;color:var(--gold)}.x-h1 .ln:nth-child(4)>span{animation-delay:.24s;color:var(--gold)}
@@ -295,7 +298,11 @@ footer img{height:30px;width:auto;opacity:.8}
 .x-art-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
 .x-collage{position:relative;aspect-ratio:1/1.08}
 .x-collage figure{position:absolute;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.x-collage figure img{width:100%;height:100%;object-fit:cover}
+.x-collage figure img,.x-collage figure video{width:100%;height:100%;object-fit:cover;display:block}
+.x-vplay{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:0;background:var(--gold);color:var(--on-gold);font-weight:800;font-size:14px;cursor:pointer;transition:transform .14s var(--ease-out)}
+.x-vplay:active{transform:scale(.97)}
+.x-vplay svg{width:14px;height:14px;fill:currentColor}
+.x-art-k{font-weight:800;color:var(--gold);font-size:15px;margin-bottom:14px;display:block}
 .x-collage .a{left:0;top:0;width:62%;height:78%}
 .x-collage .b{right:0;top:12%;width:44%;height:56%;transform:rotate(3deg)}
 .x-collage .c{right:8%;bottom:0;width:46%;height:36%}
@@ -423,7 +430,36 @@ footer img{height:30px;width:auto;opacity:.8}
   .x-date .btn{grid-column:2;justify-self:start}
 }
 
+.x-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.85)}
+.x-stage .x-bg::after{background:linear-gradient(90deg,rgba(16,15,14,.9) 0%,rgba(16,15,14,.5) 42%,rgba(16,15,14,0) 75%),linear-gradient(0deg,#100F0E 1%,rgba(16,15,14,0) 35%)}
+.x-intent{margin-top:30px;max-width:720px;opacity:0;animation:fadeIn .8s .55s var(--ease-out) forwards}
+.x-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(16,15,14,.7);border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:12px}
+.x-tab{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:15px;cursor:pointer;transition:background-color .2s var(--ease-out),color .2s}
+.x-tab[aria-selected=true]{background:var(--fg);color:#14120F}
+.x-search{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(244,239,230,.96);color:#14120F}
+.x-search svg{color:#6b645a}
+.x-search input{flex:1;min-width:0;border:0;background:transparent;font-size:17px;font-weight:600;color:#14120F;outline:none;padding:12px 0}
+.x-search input::placeholder{color:#7d756a}
+.x-search .btn{min-height:50px}
+.x-chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.x-chips2 button{min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line2);background:rgba(16,15,14,.55);color:var(--fg);font-weight:700;font-size:13.5px;cursor:pointer;backdrop-filter:blur(6px)}
+@media (hover:hover) and (pointer:fine){.x-chips2 button:hover,.x-cat:hover{border-color:var(--gold)}}
+.x-make{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.x-make .link{margin-left:6px}
+.x-film-snd{position:absolute;right:max(22px,calc((100vw - var(--wrap))/2 + 22px));bottom:clamp(40px,7vh,84px);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(16,15,14,.6);color:var(--fg);font-weight:700;font-size:13px;cursor:pointer;backdrop-filter:blur(8px)}
+.x-film-snd[aria-pressed=true]{border-color:var(--gold);color:var(--gold-hi)}
+.x-cats{padding:28px 0 8px;background:#100F0E}
+.x-cat-g{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.x-cat{display:grid;gap:4px;align-content:start;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line2);background:var(--surface);text-decoration:none;cursor:pointer;color:var(--fg);transition:border-color .2s,transform .14s var(--ease-out)}
+.x-cat:active{transform:scale(.98)}
+.x-cat svg{color:var(--gold);margin-bottom:8px;width:22px;height:22px}
+.x-cat b{font-size:15px;font-weight:800;line-height:1.25}
+.x-cat span{font-size:13px;color:var(--muted);line-height:1.35}
+@media (max-width:960px){.x-cat-g{grid-template-columns:repeat(2,1fr)}.x-film-snd{display:none}.x-search .btn{padding:0 16px}}
+@media (max-width:560px){.x-search{flex-wrap:wrap;border-radius:20px;padding:10px}.x-search .btn{width:100%}.x-tab{padding:0 14px;font-size:14px}}
+
 @media (max-width:960px){
+  .x-brand{right:50%;transform:translateX(50%);top:76px;width:min(64vw,300px)}
   .x-photo{right:-18%;height:78%;top:0}
   .x-photo::after{background:linear-gradient(90deg,#100F0E 0%,rgba(16,15,14,0) 40%),linear-gradient(0deg,#100F0E 8%,rgba(16,15,14,0) 55%)}
   .x-now{display:none}
@@ -741,7 +777,7 @@ textarea.inp{min-height:96px;resize:vertical}
     <a class="brand" href="#home" aria-label="DX Music International home"><img src="img/dx-logo.png" alt="DX Music International" width="46" height="34"><span>Music<br>International</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#catalogue" data-nav="catalogue">Catalogue</a>
-      <a href="#tiimie" data-nav="artist">Tiimie</a>
+      <a href="#tiimie" data-nav="artist">Artistes</a>
       <a href="#studio" data-nav="studio">Studio Abuja</a>
       <a href="#queue" data-nav="queue">DX queue</a>
     </nav>
@@ -752,7 +788,7 @@ textarea.inp{min-height:96px;resize:vertical}
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile">
-    <a href="#catalogue">Catalogue</a><a href="#tiimie">Tiimie</a><a href="#studio">Studio Abuja</a><a href="#queue">DX queue</a>
+    <a href="#catalogue">Catalogue</a><a href="#tiimie">Artistes</a><a href="#studio">Studio Abuja</a><a href="#queue">DX queue</a>
   </nav>
 </header>
 
@@ -944,17 +980,21 @@ function viewHome(){
   const words = (s, g) => s.split(' ').map(w => `<span class="w${g ? ' g' : ''}">${w}</span>`).join(' ');
   return `
   <section class="x-stage" id="stage">
-    <div class="x-photo" id="x-photo"><video id="hero-vid" src="img/onetake.mp4" poster="img/onetake-poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="Tiimie, One Song. One Take."></video></div>
+    <div class="x-bg" aria-hidden="true"><video id="dx-film" src="img/dx-film.mp4" poster="img/dx-film-poster.jpg" muted loop playsinline autoplay preload="auto"></video></div>
     <canvas id="viz" aria-hidden="true"></canvas>
     <div class="wrap x-stage-in">
-      <h1 class="x-h1" aria-label="Africa makes the music. Now it owns the business."><span class="ln"><span>Africa makes</span></span><span class="ln"><span>the music.</span></span><span class="ln"><span>Now it owns</span></span><span class="ln"><span>the business.</span></span></h1>
-      <p class="x-lead">DX Music International is the creative-tech house for African artistes. Studio, rights, release and royalties, built in Abuja and wired to the world.</p>
-      <div class="x-cta">
-        <button class="btn btn-gold btn-lg btn-play" data-snd><span class="pp">${SND.on ? PAUSE : PLAY}</span><span class="snd-l">${SND.on ? 'Playing Tiimie' : 'Play Tiimie, live'}</span></button>
-        <a class="btn btn-ghost btn-lg" href="#catalogue">Enter the catalogue</a>
+      <h1 class="x-h1" aria-label="Where African music gets made, cleared and paid."><span class="ln"><span>Where African</span></span><span class="ln"><span>music gets made,</span></span><span class="ln"><span>cleared and paid.</span></span></h1>
+      <p class="x-lead">Artistes record, register and earn in one place. Brands, film-makers and promoters find cleared music and book the talent behind it.</p>
+      <div class="x-intent" role="group" aria-label="What brings you to DX">
+        <div class="x-tabs" role="tablist"><button role="tab" class="x-tab" data-intent="buy" aria-selected="${HI === 'buy'}">I need music</button><button role="tab" class="x-tab" data-intent="make" aria-selected="${HI === 'make'}">I make music</button></div>
+        <div class="x-intent-b">${heroIntent()}</div>
       </div>
     </div>
-    <div class="x-now" aria-live="off"><span class="art"><img src="img/onetake-poster.jpg" alt=""></span><span><b>Tiimie, One Song. One Take.</b><small>Live performance, recorded for DX Music.</small><span class="tc" id="x-tc">Press play</span></span></div>
+    <button class="x-film-snd" data-snd aria-label="Play the DX sound">${ic('music')}<span class="snd-t">Sound off</span></button>
+  </section>
+
+  <section class="x-cats" aria-label="Browse DX">
+    <div class="wrap"><div class="x-cat-g">${[['music','Sync for film and TV','Cleared songs, quoted fast','#catalogue','pitch'],['megaphone','Brand campaigns','Music, appearances, content',null,'campaign'],['ticket','Live bookings','Artistes for your stage',null,'booking'],['mic','Studio sessions','Record in Abuja','#studio',null],['shield','Rights and royalties','Splits, ISRC, publishing','#leak',null],['upload','Release and distribution','Every store, one record','#t-broken-souls--release',null]].map(([i, h, p2, href, buy]) => href ? `<a class="x-cat" href="${href}" ${buy === 'pitch' ? 'data-hchip="pitch"' : ''}>${ic(i)}<b>${h}</b><span>${p2}</span></a>` : `<button class="x-cat" data-buy="${buy}">${ic(i)}<b>${h}</b><span>${p2}</span></button>`).join('')}</div></div>
   </section>
 
   <div class="x-marquee" aria-hidden="true"><div class="tr">${[0,1].map(() => ['Abuja','Lagos','Accra','London','Houston','Johannesburg','Toronto','Nairobi','Paris','Dubai'].map((c, i) => `<span class="${i === 0 ? 'hi' : ''}">${c}</span>`).join('')).join('')}</div></div>
@@ -1012,14 +1052,14 @@ function viewHome(){
   <section class="x-art" id="art">
     <div class="wrap x-art-grid">
       <div class="x-collage reveal">
-        <figure class="a"><img src="img/tiimie-portrait.jpg" alt="Tiimie" loading="lazy"></figure>
-        <figure class="b"><img src="img/tiimie-onetake.jpg" alt="Tiimie performing One Song. One Take." loading="lazy"></figure>
+        <figure class="a"><video id="artist-vid" src="img/onetake.mp4" poster="img/onetake-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Tiimie, One Song. One Take."></video><button class="x-vplay" id="artist-play" aria-label="Play Tiimie with sound">${PLAY}<span>Play Tiimie, live</span></button></figure>
+        <figure class="b"><img src="img/tiimie-portrait.jpg" alt="Tiimie" loading="lazy"></figure>
         <figure class="c"><img src="img/studio.jpg" alt="DX Studio Abuja" loading="lazy" style="object-position:50% 40%"></figure>
-        <img class="wm" src="img/tiimie-wordmark.png" alt="" loading="lazy">
+        
       </div>
       <div class="reveal">
-        <h2>Tiimie is the proof.</h2>
-        <p class="lede">An Abuja Afro-fusion voice with a song the world already knows. He is the first artiste running his whole career through DX: every track, file, credit, play and payment in one record.</p>
+        <span class="x-art-k">Our artistes</span><h2>Tiimie, first on the roster.</h2>
+        <p class="lede">An Afro-fusion voice with a song the world already knows. He is the first artiste running his whole career through DX: every track, file, credit, play and payment in one record.</p>
         <div class="x-facts">
           <div><b>473K</b><span>monthly listeners on Spotify</span></div>
           <div><b>20M+</b><span>streams on Broken Souls</span></div>
@@ -1125,6 +1165,10 @@ function updateLeak(){
   $('#lk-amt').textContent = ngn(miss); $('#lk-base').textContent = ngn(base);
   $('#lk-bars').innerHTML = parts.map(([k, v]) => `<div><span>${k}</span><span>${ngn(v)}</span><span class="bar"><i style="width:${v / max * 100}%"></i></span></div>`).join('');
 }
+let HI = 'buy';
+const heroIntent = () => HI === 'buy' ? `<form class="x-search" id="hero-search" role="search"><span class="sr">Search the DX catalogue</span>${ic('search')}<input id="hq" type="search" placeholder="Search songs, sounds or artistes" autocomplete="off" enterkeyhint="search"><button class="btn btn-gold" type="submit">Search catalogue</button></form>
+        <div class="x-chips2">${[['Cleared for sync','pitch',''],['Afro-fusion','all','afro-fusion'],['Unreleased first listens','unreleased',''],['Book an artiste','book','']].map(([l, f, q]) => `<button type="button" data-hchip="${f}" data-hq="${q}">${l}</button>`).join('')}</div>`
+        : `<div class="x-make"><button class="btn btn-gold btn-lg" data-buy="demo">${ic('mic')} Join DX, send your music</button><a class="btn btn-ghost btn-lg" href="#studio">Book Studio Abuja</a><a class="link" href="#leak">See what your music is leaking</a></div>`;
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 const FOLLOW = [
@@ -1245,6 +1289,7 @@ function drawViz(cv, centerFn, opts = {}){
   dust.forEach(p => { const y = ((p.y - t * p.v) % 1 + 1) % 1, x = p.x + Math.sin(t * .3 + p.y * 9) * .01; g.fillStyle = `rgba(235,194,124,${(.12 + .5 * en) * p.s * (1 - y * .6)})`; g.beginPath(); g.arc(x * W, y * H, p.s * 1.6, 0, 6.283); g.fill(); });
   // shock waves
   waves.forEach(w => { const k = (t - w) / 2.2; g.strokeStyle = `rgba(213,162,75,${.45 * (1 - k)})`; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, R * (1 + k * 1.6), 0, 6.283); g.stroke(); });
+  if (opts.ring === false) { if (opts.scope !== false) scope(g, W, H, t, e); return e; }
   // spectrum ring
   const N = 128, pulse = 1 + (SND.on ? e.kick * .045 : 0);
   for (let i = 0; i < N; i++) {
@@ -1254,8 +1299,11 @@ function drawViz(cv, centerFn, opts = {}){
     g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.stroke();
   }
   g.strokeStyle = `rgba(213,162,75,${.35 + e.kick * .4})`; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, R * pulse - 4, 0, 6.283); g.stroke();
-  // scope line along the bottom
-  if (opts.scope !== false) {
+  if (opts.scope !== false) scope(g, W, H, t, e);
+  return e;
+}
+function scope(g, W, H, t, e){
+  {
     g.strokeStyle = 'rgba(213,162,75,.55)'; g.lineWidth = 1.5; g.beginPath();
     for (let x = 0; x <= W; x += 4) { const k = x / W, amp = (SND.on ? 10 + 34 * e.log + 14 * e.kick : 4) * Math.sin(k * 3.1416); const y = H - 26 + Math.sin(k * 40 + t * 9) * amp * .6 + Math.sin(k * 91 - t * 14) * amp * .4; x ? g.lineTo(x, y) : g.moveTo(x, y); }
     g.stroke();
@@ -1334,7 +1382,7 @@ function startHome(){
     const vis = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
     const st = $('#stage'), top = $('.top');
     top.classList.toggle('on-stage', st.getBoundingClientRect().bottom > 120 && scrollY < 40);
-    if (vis(st)) { const ph = $('#x-photo'); drawViz($('#viz'), (W, H) => { const pr = ph.getBoundingClientRect(), sr = st.getBoundingClientRect(); return [pr.left - sr.left + pr.width * .5, pr.top - sr.top + pr.height * .3, Math.min(W, H) * (W < 700 ? .2 : .2)]; }); }
+    if (vis(st)) drawViz($('#viz'), (W, H) => [W * .75, H * .45, 0], { ring:false });
     const tc = $('#x-tc'); if (tc) { const tt = SND.time(); tc.textContent = tt < 0 ? 'Press play for sound' : `Playing ${Math.floor(tt / 60)}:${String(Math.floor(tt % 60)).padStart(2, '0')}`; }
     updateSay(); updateFollow();
     if (vis($('#follow'))) drawMap($('#map'));
@@ -1346,8 +1394,8 @@ function startHome(){
   homeRAF = requestAnimationFrame(loop);
 }
 function syncSnd(){
-  $$('.snd').forEach(b => { b.setAttribute('aria-pressed', SND.on); b.querySelector('.snd-t').textContent = SND.on ? 'Sound on' : 'Sound off'; });
-  $$('[data-snd].btn-play').forEach(b => { b.querySelector('.pp').innerHTML = SND.on ? PAUSE : PLAY; b.querySelector('.snd-l').textContent = SND.on ? 'Playing Tiimie' : 'Play Tiimie, live'; });
+  $$('.snd, .x-film-snd').forEach(b => { b.setAttribute('aria-pressed', SND.on); b.querySelector('.snd-t').textContent = SND.on ? 'Sound on' : 'Sound off'; });
+  $$('[data-snd].btn-play').forEach(b => { b.querySelector('.pp').innerHTML = SND.on ? PAUSE : PLAY; b.querySelector('.snd-l').textContent = SND.on ? 'Sound on' : 'Hear the DX sound'; });
   if (SND.on && !homeRAF && $('#stage')) startHome();
 }
 
@@ -1373,7 +1421,7 @@ function viewCatalogue(){
 function catResults(){
   const q = CQ.q.trim().toLowerCase();
   const artistHit = !q || 'tiimie afro-fusion afrobeats'.includes(q) || TRACKS.some(t => t.t.toLowerCase().includes(q));
-  let list = TRACKS.filter(t => !q || t.t.toLowerCase().includes(q) || 'tiimie'.includes(q) || (t.feat || '').toLowerCase().includes(q));
+  let list = TRACKS.filter(t => !q || t.t.toLowerCase().includes(q) || 'tiimie afro-fusion afrobeats'.includes(q) || (t.feat || '').toLowerCase().includes(q));
   if (CQ.f === 'live') list = list.filter(t => t.status === 'live');
   if (CQ.f === 'unreleased') list = list.filter(t => t.status === 'unreleased');
   if (CQ.f === 'pitch') list = list.filter(t => t.perm.pitch === 'yes');
@@ -1727,7 +1775,10 @@ function startMeter(){
 /* ---------- Events ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('button, a'); if (!t) { if (e.target === scrim) { closeSheet(); closeLb(); } return; }
-  if (t.hasAttribute('data-snd')) { SND.toggle(); syncSnd(); return; }
+  if (t.dataset.intent) { HI = t.dataset.intent; $$('.x-tab').forEach(x => x.setAttribute('aria-selected', x.dataset.intent === HI)); $('.x-intent-b').innerHTML = heroIntent(); setTimeout(() => $('#hq')?.focus({ preventScroll:true }), 30); return; }
+  if (t.dataset.hchip) { const f = t.dataset.hchip; if (f === 'book') { openSheet('booking'); return; } CQ = { q:t.dataset.hq || '', f:f === 'all' ? 'all' : f }; if (t.tagName === 'A') return; location.hash = '#catalogue'; return; }
+  if (t.id === 'artist-play') { const v = $('#artist-vid'); const on = v.muted; if (on && SND.on) { SND.stop(); syncSnd(); } if (on) v.currentTime = 0; v.muted = !on; v.play().catch(() => {}); t.innerHTML = (on ? PAUSE : PLAY) + `<span>${on ? 'Playing Tiimie' : 'Play Tiimie, live'}</span>`; return; }
+  if (t.hasAttribute('data-snd')) { const v = $('#artist-vid'); if (v && !v.muted && !SND.on) { v.muted = true; const b2 = $('#artist-play'); if (b2) b2.innerHTML = PLAY + '<span>Play Tiimie, live</span>'; } SND.toggle(); syncSnd(); return; }
   if (t.id === 'x-listen') { const em = $('#x-embed'); em.innerHTML = '<iframe title="Tiimie on Spotify" src="https://open.spotify.com/embed/artist/0qrPa7IFsPw9t3sLLfotz9?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; if (SND.on) { SND.stop(); syncSnd(); } return; }
   if (t.id === 'x-share') { const d = { title:'DX Music International', text:'Africa makes the music. Now it owns the business.', url:location.href.split('#')[0] }; if (navigator.share) navigator.share(d).catch(() => {}); else navigator.clipboard?.writeText(d.url).then(() => toast('Link copied')); return; }
   if (t.dataset.role) { if (t.closest('.rolebar') || t.closest('.panel')) { setRole(t.dataset.role); return; } }
@@ -1764,7 +1815,7 @@ function openItem(id){
     </div>`;
   showSheet();
 }
-document.addEventListener('submit', e => { if (e.target.id === 'rq') { e.preventDefault(); submitRequest(e.target); } });
+document.addEventListener('submit', e => { if (e.target.id === 'hero-search') { e.preventDefault(); CQ = { q:$('#hq').value, f:'all' }; location.hash = '#catalogue'; return; } if (e.target.id === 'rq') { e.preventDefault(); submitRequest(e.target); } });
 document.addEventListener('input', e => { if (e.target.id === 'lk-streams' || e.target.id === 'lk-songs') { updateLeak(); return; } if (e.target.id === 'cq') { CQ.q = e.target.value; $('#cres').innerHTML = catResults(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); closeLb(); } });
 lb.addEventListener('click', closeLb);
