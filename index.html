@@ -259,7 +259,7 @@ footer img{height:30px;width:auto;opacity:.8}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 .x-say{padding:clamp(90px,16vh,190px) 0}
-.x-say p{font-stretch:108%;font-weight:800;font-size:clamp(30px,4.6vw,68px);line-height:1.06;letter-spacing:-.03em;max-width:17em;text-wrap:balance}
+.x-say p{font-stretch:108%;font-weight:800;font-size:clamp(26px,3.4vw,52px);line-height:1.1;letter-spacing:-.025em;max-width:22em;text-wrap:balance}
 .x-say p .w{color:#34302B;transition:color .35s}
 .x-say p .w.lit{color:var(--fg)}
 .x-say p .w.g.lit{color:var(--gold)}
@@ -368,7 +368,8 @@ footer img{height:30px;width:auto;opacity:.8}
 /* Finale */
 .x-end{position:relative;padding:clamp(110px,18vh,220px) 0;text-align:center;overflow:hidden;isolation:isolate}
 #viz2{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mix-blend-mode:screen}
-.x-end h2{font-stretch:120%;font-weight:900;font-size:clamp(44px,7.4vw,118px);letter-spacing:-.04em;line-height:.9;margin-inline:auto;max-width:9em}
+.x-end h2{font-stretch:120%;font-weight:900;font-size:clamp(36px,5vw,80px);letter-spacing:-.035em;line-height:.95;margin-inline:auto;max-width:13em}
+.x-end h2 span{display:block;font-size:.55em;margin-top:.3em;letter-spacing:-.02em}
 .x-end h2 span{color:var(--gold)}
 .x-end p{font-size:18px;color:#D9D2C6;max-width:34em;margin:24px auto 0}
 .x-end .x-cta{justify-content:center;opacity:1;animation:none}
@@ -986,16 +987,16 @@ function viewHome(){
       <div class="x-tabs" role="tablist" aria-label="What brings you to DX"><a role="tab" class="x-tab" href="#home" aria-selected="${HI === 'art'}">I'm an artiste</a><a role="tab" class="x-tab" href="#book-studio" aria-selected="${HI === 'studio'}">Book the studio</a></div>
       ${HI === 'art'
         ? `<h1 class="x-h1" aria-label="Give DX your music once."><span class="ln"><span>Give DX</span></span><span class="ln"><span>your music</span></span><span class="ln"><span>once.</span></span></h1>
-      <p class="x-lead">DX organises it, releases it, accounts for what it earns and takes it to the people who want to use it or work with you.</p>`
-        : `<h1 class="x-h1" aria-label="Record it right at DX Studio Abuja."><span class="ln"><span>Record it right</span></span><span class="ln"><span>at DX Studio</span></span><span class="ln"><span>Abuja.</span></span></h1>
-      <p class="x-lead">Record, mix and master with the team that registers, releases and pitches your song. Every session ends with credits and splits agreed and the song filed in the DX catalogue.</p>`}
+      <p class="x-lead">DX can help you organise it, release it, account for what it earns and take it to people who want to use it or work with you.</p>`
+        : `<h1 class="x-h1" aria-label="DX Studio Abuja."><span class="ln"><span>DX Studio</span></span><span class="ln"><span>Abuja.</span></span></h1>
+      <p class="x-lead">Record, mix, and produce, with your music captured at the point of creation, before messy splits or bad metadata ever happen. Every artist who walks into our studio gets onboarded into our tech layer.</p>`}
       <div class="x-intent"><div class="x-intent-b">${heroIntent()}</div></div>
     </div>
     <button class="x-film-snd" data-snd aria-label="Play the DX sound">${ic('music')}<span class="snd-t">Sound off</span></button>
   </section>
 
   <section class="x-cats" aria-label="Browse DX">
-    <div class="wrap"><div class="x-cat-g">${(HI === 'art' ? [['user','Free','Your profile and catalogue, and what is missing','#t-broken-souls--tiers',null],['shield','Rights','Credits, splits and registration, reviewed by DX','#t-broken-souls--tiers',null],['globe','Global','Rights plus pitching to brands, film and stages','#t-broken-souls--tiers',null],['upload','Distribution','Release through DX, with plays and earnings reported','#t-broken-souls--release',null]] : [['mic','Starter','One session, a rough mix, song filed free','#studio',null],['music','Release','Record, mix, master, splits signed, released','#studio',null],['users','Artist','A production block, rights plan and A&R review','#studio',null],['file','Filed in DX','Every session ends in the DX catalogue','#t-night-session',null]]).map(([i, h, p2, href, buy]) => href ? `<a class="x-cat" href="${href}" ${buy === 'pitch' ? 'data-hchip="pitch"' : ''}>${ic(i)}<b>${h}</b><span>${p2}</span></a>` : `<button class="x-cat" data-buy="${buy}">${ic(i)}<b>${h}</b><span>${p2}</span></button>`).join('')}</div></div>
+    <div class="wrap"><div class="x-cat-g">${(HI === 'art' ? [['user','Free','A profile and catalogue with tracks, links, assets and a clear view of missing information.','#t-broken-souls--tiers',null],['shield','Rights','A defined review of credits, splits and permissions, plus agreed registration support where applicable.','#t-broken-souls--tiers',null],['globe','Global','Rights support plus preparation and targeted pitching of eligible tracks.','#t-broken-souls--tiers',null],['upload','Distribution','Release delivery and reporting as a service the artiste can request alongside a plan.','#t-broken-souls--release',null]] : [['mic','Starter','Outcome-based studio package','#studio',null],['music','Release','Outcome-based studio package','#studio',null],['users','Artist','Outcome-based studio package','#studio',null],['file','DX Creative Tech','Every artist who walks into our studio gets onboarded into our tech layer.','#t-night-session',null]]).map(([i, h, p2, href, buy]) => href ? `<a class="x-cat" href="${href}" ${buy === 'pitch' ? 'data-hchip="pitch"' : ''}>${ic(i)}<b>${h}</b><span>${p2}</span></a>` : `<button class="x-cat" data-buy="${buy}">${ic(i)}<b>${h}</b><span>${p2}</span></button>`).join('')}</div></div>
   </section>
 
   <div class="x-marquee" aria-hidden="true"><div class="tr">${[0,1].map(() => ['Abuja','Lagos','Accra','London','Houston','Johannesburg','Toronto','Nairobi','Paris','Dubai'].map((c, i) => `<span class="${i === 0 ? 'hi' : ''}">${c}</span>`).join('')).join('')}</div></div>
@@ -1003,14 +1004,14 @@ function viewHome(){
   ${HI === 'art' ? `
   <section class="x-say" id="say">
     <div class="wrap">
-      <p>${words('A song can travel from a studio in Abuja to twenty million ears in a year.')} ${words('The credits, the splits and the money rarely travel with it.')} ${words('DX makes them move together.', true)}</p>
-      <div class="by"><img src="img/dx-logo.png" alt=""><span>DX Label, DX Studio Abuja and DX Creative Tech, under one roof.</span></div>
+      <p>${words('Just like Uber didn\'t need to own cars to own global transport, DX Music International isn\'t just another traditional record label gambling on one or two hits.')} ${words('The music left Africa, but the financial infrastructure never followed.', true)}</p>
+      <div class="by"><img src="img/dx-logo.png" alt=""><span>Connecting physical studio creation, ironclad IP rights compliance, artist development, and direct global buyers under one roof.</span></div>
     </div>
   </section>
 
   ` : ''}
 
-  ${HI === 'art' ? `
+  ${true ? `
   <section class="x-follow" id="follow" aria-label="Follow one song">
     <div class="x-pin">
       <canvas id="map" aria-hidden="true"></canvas>
@@ -1035,8 +1036,8 @@ function viewHome(){
   ${HI === 'art' ? `
   <section class="x-leak" id="leak">
     <div class="wrap">
-      <h2 class="x-big reveal">How much is your music leaking?</h2>
-      <p class="x-sub reveal">82% of African music creators report lost or uncollected revenue. Move the sliders and see roughly what an artiste like you could be leaving on the table every year.</p>
+      <h2 class="x-big reveal">The $120M Leak.</h2>
+      <p class="x-sub reveal">82% of African music creators are leaving money on the table. Missing split sheets, unregistered songs, zero global royalty collection.</p>
       <div class="x-leak-g">
         <div class="x-calc reveal">
           <label for="lk-streams"><span class="lv">Monthly streams, all songs <b id="lk-sv">250,000</b></span><input type="range" id="lk-streams" min="0" max="100" value="64" aria-describedby="lk-sv"></label>
@@ -1069,8 +1070,8 @@ function viewHome(){
         
       </div>
       <div class="reveal">
-        <span class="x-art-k">Our artistes</span><h2>Tiimie, first on the roster.</h2>
-        <p class="lede">An Afro-fusion voice with a song the world already knows. He is the first artiste running his whole career through DX: every track, file, credit, play and payment in one record.</p>
+        <span class="x-art-k">DX Label</span><h2>Tiimie.</h2>
+        <p class="lede">Our first live commercial test. He already commands over 472,000 monthly Spotify listeners. With a focused ₦8.5 million, 60-day activation sprint aimed straight at the Q4 and Detty December circuit, we turn that streaming attention into 8 to 12 paid live shows, brand activations, and hard commercial proof.</p>
         <div class="x-facts">
           <div><b>473K</b><span>monthly listeners on Spotify</span></div>
           <div><b>20M+</b><span>streams on Broken Souls</span></div>
@@ -1103,8 +1104,8 @@ function viewHome(){
   <section class="x-studio">
     <img src="img/studio.jpg" alt="" loading="lazy">
     <div class="wrap">
-      <h2 class="x-big reveal">The song gets clean where it starts.</h2>
-      <p class="x-sub reveal" style="color:#D9D2C6">DX Studio Abuja records, mixes and masters, then files the song in the DX catalogue before it leaves the room. Splits agreed, credits right, ready to earn.</p>
+      <h2 class="x-big reveal">DX Studio Abuja.</h2>
+      <p class="x-sub reveal" style="color:#D9D2C6">Record, mix, and produce. Every artist who walks into our studio gets onboarded into our tech layer: split sheets locked down, rights registered, catalogue cleared and sync-ready.</p>
       <div class="x-pk reveal">
         <div><h3>Starter</h3><p>One session with an engineer, a rough mix and the song filed on the free plan.</p></div>
         <div class="f"><h3>Release</h3><p>Record, mix and master, split sheet signed in the studio, ISRC and release through DX.</p></div>
@@ -1120,7 +1121,7 @@ function viewHome(){
   ${HI === 'art' ? `
   <section class="x-next" id="next">
     <div class="wrap x-next-g">
-      <div class="reveal"><h2 class="x-big">Who's next?</h2><p class="x-sub">Tiimie was the first. DX A&amp;R listens to every demo, and the best ones get studio time in Abuja, a cleared catalogue and a commercial sprint of their own.</p>
+      <div class="reveal"><h2 class="x-big">Talent becomes music.</h2><p class="x-sub">Because we see the studio output and platform data first, we don't guess who to sign. We spot breakout winners early, package them commercially, and monetize them across live shows, brand endorsements, masters, and sync.</p>
         <div class="x-cta" style="opacity:1;animation:none"><button class="btn btn-gold btn-lg" data-buy="demo">${ic('mic')} Send your demo</button><a class="btn btn-ghost btn-lg" href="#studio">Book the studio</a></div></div>
       <div class="x-slots reveal"><div class="x-slot on"><img src="img/tiimie-onetake.jpg" alt="Tiimie" loading="lazy"><span>Tiimie</span></div><div class="x-slot"><span><b>02</b>Your name here</span></div><div class="x-slot"><span><b>03</b>Open for demos</span></div></div>
     </div>
@@ -1131,10 +1132,10 @@ function viewHome(){
   ${HI === 'art' ? `
   <section class="x-cmp">
     <div class="wrap">
-      <h2 class="x-big reveal">An upload pipe sends your song out. DX brings the money home.</h2>
+      <h2 class="x-big reveal">Outcomes over upload tools.</h2>
       <div class="x-vs">
-        <div class="them reveal"><h3>Upload-only distributors</h3><ul>${['Deliver files to streaming services','Pay out what the stores report','Leave credits, splits and rights to you','No studio, no bookings, no brand deals'].map(x => `<li>${ic('x')}<span>${x}</span></li>`).join('')}</ul></div>
-        <div class="us reveal"><h3>DX Music International</h3><ul>${['Release through DX, or keep your distributor and log it here','Studio in Abuja, so songs are cleared at source','Split sheets, ISRC, ISWC and rights clean-up done for you','Sync, brand campaigns and live bookings sold for you','Naira and dollar statements tied to every agreement'].map(x => `<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul></div>
+        <div class="them reveal"><h3>DistroKid, TuneCore, CD Baby, Ditto</h3><ul>${['Cheap, fast self-serve audio delivery to 150+ digital stores','Zero physical presence','Zero A&R or marketing','FX/Naira payout friction','High artist churn'].map(x => `<li>${ic('x')}<span>${x}</span></li>`).join('')}</ul></div>
+        <div class="us reveal"><h3>DX Music International</h3><ul>${['Physical-to-digital capture via DX Studio Abuja','Hands-on career packaging','Seamless Naira/USD payouts','Discoverability, live show bookings, sync readiness','Verified royalty collection'].map(x => `<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul></div>
       </div>
     </div>
   </section>
@@ -1156,8 +1157,8 @@ function viewHome(){
   <section class="x-end" id="end">
     <canvas id="viz2" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h2>Hit songs fade. <span>Infrastructure stays.</span></h2>
-      <p>DX is building the business layer for African music, starting with Tiimie and DX Studio Abuja.</p>
+      <h2>Hit songs fade. <span>Boutique labels rise and fall with one star.</span></h2>
+      <p>DX is building the commercial operating layer for independent African music, connecting physical studio creation, ironclad IP rights compliance, artist development, and direct global buyers under one roof.</p>
       <div class="x-cta">${HI === 'art' ? '<button class="btn btn-gold btn-lg" data-buy="demo">Join DX free</button>' : '<button class="btn btn-gold btn-lg" data-studio-book="Release">Book a session</button>'}<button class="btn btn-ghost btn-lg" id="x-share">${ic('upload')} Share this</button></div>
     </div>
   </section>
@@ -1190,11 +1191,11 @@ const heroIntent = () => HI === 'art'
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 const FOLLOW = [
-  ['Recorded at DX Studio Abuja', 'Tiimie cuts the song with credits and splits agreed in the room. Nothing leaves without its paperwork.'],
-  ['Registered once', 'ISRC, ISWC, a split sheet signed by every writer, and who controls each right. One record that follows the song.'],
-  ['Released everywhere', 'Spotify, Apple Music, Audiomack, Boomplay, YouTube and more, through DX or the distributor the artiste already has.'],
-  ['Heard around the world', 'Broken Souls passed 20 million streams. DX sees where the plays come from, city by city.'],
-  ['Paid to the kobo', 'Every naira and dollar comes home with a statement: what was reported, what arrived, DX’s fee and each person’s share.']
+  ['Recorded at DX Studio Abuja', 'Music captured at the point of creation, before messy splits or bad metadata ever happen.'],
+  ['Registered once', 'Split sheets locked down, rights registered across Nigeria, the UK, and the US, and the catalogue cleared and sync-ready for film, TV, and global brands.'],
+  ['Released everywhere', 'Release through DX or Already distributed. Submitted, checked by DX, sent to distribution partner, live.'],
+  ['Heard around the world', 'Broken Souls: 20M+ streams. Tiimie: over 472,000 monthly Spotify listeners.'],
+  ['Paid to the kobo', 'Platform, reporting period, plays, revenue reported, cash received, DX fee and amounts allocated, due or paid.']
 ];
 
 /* ---------- DX Sound System: an original groove made with Web Audio ---------- */
