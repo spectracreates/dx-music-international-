@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: DX Music International
-description: Public front door and catalogue for DX Music International (label, DX Studio Abuja, DX Creative Tech)
+description: Public front door and catalogue for DX Music International (label, DX Studio Lagos, DX Creative Tech)
 colors:
   background: "#100F0E"
   surface: "#1A1917"
@@ -33,7 +33,7 @@ rounded:
 ## Overview
 Two modes in one site. The home page persuades (Persuade mode): Tiimie's real photography, one big promise ("Give DX your music once"), and proof before features. The catalogue, track records and DX queue are Operate mode: dense, calm, tabular, with gold reserved for the one next action and for status that means money.
 
-World: the studio console at DX Studio Abuja. Charcoal room, gold signal. The one signature is the console meter (gold segment bars) that lives in the hero and in the track record's "plays" view.
+World: the studio console at DX Studio Lagos. Charcoal room, gold signal. The one signature is the console meter (gold segment bars) that lives in the hero and in the track record's "plays" view.
 
 ## Colors
 Charcoal background, warm off-white text, DX gold as the only accent. Green, amber and red appear only as status (paid or cleared, waiting, blocked). Never gold text on gold surfaces.
