@@ -224,8 +224,8 @@ footer img{height:30px;width:auto;opacity:.8}
 @media (hover:hover) and (pointer:fine){.snd:hover{border-color:var(--gold)}}
 
 .x-stage{position:relative;min-height:100svh;margin-top:-69px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
-.x-photo{position:absolute;top:64px;right:0;height:calc(100% - 64px);aspect-ratio:822/1024;max-width:none;z-index:-3}
-.x-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) contrast(1.08) saturate(.9)}
+.x-photo{position:absolute;top:64px;right:0;height:calc(100% - 64px);aspect-ratio:540/840;max-width:none;z-index:-3}
+.x-photo img,.x-photo video{width:100%;height:100%;object-fit:cover;filter:brightness(.82) contrast(1.06) saturate(.95);display:block}
 .x-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100F0E 0%,rgba(16,15,14,.6) 22%,rgba(16,15,14,0) 48%),linear-gradient(0deg,#100F0E 0%,rgba(16,15,14,0) 38%)}
 .x-stage::before{content:"";position:absolute;inset:0;z-index:-4;background:radial-gradient(70% 60% at 70% 30%,#2a2622 0%,#100F0E 70%)}
 #viz{position:absolute;inset:0;width:100%;height:100%;z-index:-2;mix-blend-mode:screen;pointer-events:none}
@@ -944,17 +944,17 @@ function viewHome(){
   const words = (s, g) => s.split(' ').map(w => `<span class="w${g ? ' g' : ''}">${w}</span>`).join(' ');
   return `
   <section class="x-stage" id="stage">
-    <div class="x-photo" id="x-photo" aria-hidden="true"><img src="img/tiimie-portrait.jpg" alt="" fetchpriority="high"></div>
+    <div class="x-photo" id="x-photo"><video id="hero-vid" src="img/onetake.mp4" poster="img/onetake-poster.jpg" muted loop playsinline autoplay preload="auto" aria-label="Tiimie, One Song. One Take."></video></div>
     <canvas id="viz" aria-hidden="true"></canvas>
     <div class="wrap x-stage-in">
       <h1 class="x-h1" aria-label="Africa makes the music. Now it owns the business."><span class="ln"><span>Africa makes</span></span><span class="ln"><span>the music.</span></span><span class="ln"><span>Now it owns</span></span><span class="ln"><span>the business.</span></span></h1>
       <p class="x-lead">DX Music International is the creative-tech house for African artistes. Studio, rights, release and royalties, built in Abuja and wired to the world.</p>
       <div class="x-cta">
-        <button class="btn btn-gold btn-lg btn-play" data-snd><span class="pp">${SND.on ? PAUSE : PLAY}</span><span class="snd-l">${SND.on ? 'Sound on' : 'Turn it up'}</span></button>
+        <button class="btn btn-gold btn-lg btn-play" data-snd><span class="pp">${SND.on ? PAUSE : PLAY}</span><span class="snd-l">${SND.on ? 'Playing Tiimie' : 'Play Tiimie, live'}</span></button>
         <a class="btn btn-ghost btn-lg" href="#catalogue">Enter the catalogue</a>
       </div>
     </div>
-    <div class="x-now" aria-live="off"><span class="art"><img src="img/tiimie-meet.jpg" alt=""></span><span><b>DX Sound System</b><small>An original groove, generated live in your browser for this page.</small><span class="tc" id="x-tc">Press play</span></span></div>
+    <div class="x-now" aria-live="off"><span class="art"><img src="img/onetake-poster.jpg" alt=""></span><span><b>Tiimie, One Song. One Take.</b><small>Live performance, recorded for DX Music.</small><span class="tc" id="x-tc">Press play</span></span></div>
   </section>
 
   <div class="x-marquee" aria-hidden="true"><div class="tr">${[0,1].map(() => ['Abuja','Lagos','Accra','London','Houston','Johannesburg','Toronto','Nairobi','Paris','Dubai'].map((c, i) => `<span class="${i === 0 ? 'hi' : ''}">${c}</span>`).join('')).join('')}</div></div>
@@ -1178,8 +1178,15 @@ const SND = (() => {
   function chain(c){ const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2; const g = c.createGain(); g.gain.value = .95; comp.connect(g); return [comp, g]; }
 
   function sched(){ while (nextTime < ctx.currentTime + .14) { step(ctx, out, nextStep, nextTime); nextStep++; nextTime += STEP; } }
+  let vsrc = null, vel = null;
   S.start = () => {
     if (window.__vtOn) { S.on = true; t0 = window.__vt / 1000; return; }
+    const v = document.getElementById('hero-vid');
+    if (v) { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+      if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) { ctx = new AC(); an = ctx.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = .72; an.connect(ctx.destination); } }
+      if (ctx && vel !== v) { try { vsrc = ctx.createMediaElementSource(v); vsrc.connect(an); vel = v; } catch (e) {} }
+      if (ctx) ctx.resume();
+      v.muted = false; v.currentTime = 0; v.play().catch(() => {}); S.vid = v; S.on = true; S.real = !!(ctx && vel === v); return; }
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     unlockMedia();
     if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); const [comp, g] = chain(ctx); an = ctx.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = .78; g.connect(an); an.connect(ctx.destination); out = comp; }
@@ -1189,11 +1196,12 @@ const SND = (() => {
       w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
       S.el = new Audio(URL.createObjectURL(new Blob([ab], { type:'audio/wav' }))); S.el.loop = true; S.el.setAttribute('playsinline', ''); }
     S.el.play().catch(() => {}); } catch (e) {} }
-  S.stop = () => { if (S.el) S.el.pause(); S.on = false; S.real = false; clearInterval(timer); if (ctx) ctx.suspend(); };
+  S.stop = () => { if (S.vid) { S.vid.muted = true; S.vid = null; S.on = false; S.real = false; return; } if (S.el) S.el.pause(); S.on = false; S.real = false; clearInterval(timer); if (ctx) ctx.suspend(); };
   S.toggle = () => (S.on ? S.stop() : S.start(), S.on);
-  S.time = () => !S.on ? -1 : (window.__vtOn ? window.__vt / 1000 - t0 : ctx.currentTime - t0);
+  S.time = () => !S.on ? -1 : S.vid ? S.vid.currentTime : (window.__vtOn ? window.__vt / 1000 - t0 : ctx.currentTime - t0);
   /* Envelopes from the pattern itself, so the visuals stay locked to the groove even when recorded */
   S.env = (t) => {
+    if (S.vid && S.real) { const b = S.bands, lo = (b[1] + b[2] + b[3]) / 765, mid = (b[12] + b[16] + b[20]) / 765, hi = (b[40] + b[48]) / 510; const k = Math.max(0, (lo - .55) / .45); return { kick:k, log:lo * .8, clap:hi, hat:hi, stab:mid, beat:Math.floor(t * 1.9) }; }
     if (t < 0) { const k = (performance.now ? 0 : 0); return { kick:0, log:0, clap:0, hat:0, stab:0, beat:0 }; }
     const st = t / STEP, i = Math.floor(st), s = ((i % LEN) + LEN) % LEN, inBar = s % 16, s2 = s % 32, fr = (st - i) * STEP;
     const since = (pred, max) => { for (let k = 0; k < max; k++) { const j = ((s - k) % LEN + LEN) % LEN; if (pred(j)) return k * STEP + fr; } return 9; };
@@ -1228,7 +1236,7 @@ let waves = [], lastBeat = -1;
 function fitCanvas(cv){ const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); } return [cv.getContext('2d'), r.width, r.height, d]; }
 function drawViz(cv, centerFn, opts = {}){
   const [g, W, H, d] = fitCanvas(cv); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
-  const t = clock(), st = SND.time(), e = SND.env(st), b = SND.read(t, e);
+  const t = clock(), st = SND.time(); if (SND.real) SND.read(t, {}); const e = SND.env(st), b = SND.read(t, e);
   if (SND.on && e.beat !== lastBeat && e.beat % 4 === 0) { waves.push(t); lastBeat = e.beat; }
   waves = waves.filter(w => t - w < 2.2);
   const [cx, cy, R] = centerFn(W, H);
@@ -1326,8 +1334,8 @@ function startHome(){
     const vis = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
     const st = $('#stage'), top = $('.top');
     top.classList.toggle('on-stage', st.getBoundingClientRect().bottom > 120 && scrollY < 40);
-    if (vis(st)) { const ph = $('#x-photo'); drawViz($('#viz'), (W, H) => { const pr = ph.getBoundingClientRect(), sr = st.getBoundingClientRect(); return [pr.left - sr.left + pr.width * .535, pr.top - sr.top + pr.height * .17, Math.min(W, H) * (W < 700 ? .2 : .17)]; }); }
-    const tc = $('#x-tc'); if (tc) { const tt = SND.time(); tc.textContent = tt < 0 ? 'Press play' : `Playing ${Math.floor(tt / 60)}:${String(Math.floor(tt % 60)).padStart(2, '0')}, 112 bpm`; }
+    if (vis(st)) { const ph = $('#x-photo'); drawViz($('#viz'), (W, H) => { const pr = ph.getBoundingClientRect(), sr = st.getBoundingClientRect(); return [pr.left - sr.left + pr.width * .5, pr.top - sr.top + pr.height * .3, Math.min(W, H) * (W < 700 ? .2 : .2)]; }); }
+    const tc = $('#x-tc'); if (tc) { const tt = SND.time(); tc.textContent = tt < 0 ? 'Press play for sound' : `Playing ${Math.floor(tt / 60)}:${String(Math.floor(tt % 60)).padStart(2, '0')}`; }
     updateSay(); updateFollow();
     if (vis($('#follow'))) drawMap($('#map'));
     if (vis($('#end'))) drawViz($('#viz2'), (W, H) => [W / 2, H / 2, Math.min(W, H) * .34], { scope:false });
@@ -1339,7 +1347,7 @@ function startHome(){
 }
 function syncSnd(){
   $$('.snd').forEach(b => { b.setAttribute('aria-pressed', SND.on); b.querySelector('.snd-t').textContent = SND.on ? 'Sound on' : 'Sound off'; });
-  $$('[data-snd].btn-play').forEach(b => { b.querySelector('.pp').innerHTML = SND.on ? PAUSE : PLAY; b.querySelector('.snd-l').textContent = SND.on ? 'Sound on' : 'Turn it up'; });
+  $$('[data-snd].btn-play').forEach(b => { b.querySelector('.pp').innerHTML = SND.on ? PAUSE : PLAY; b.querySelector('.snd-l').textContent = SND.on ? 'Playing Tiimie' : 'Play Tiimie, live'; });
   if (SND.on && !homeRAF && $('#stage')) startHome();
 }
 
@@ -1676,7 +1684,7 @@ function render(){
   lastKey = key;
   $$('.nav a').forEach(x => x.setAttribute('aria-current', x.dataset.nav === nav ? 'page' : 'false'));
   $('#top-cta').style.display = a === 'catalogue' ? 'none' : '';
-  if (!a) { startHome(); updateLeak(); } else $('.top').classList.remove('on-stage');
+  if (!a) { startHome(); updateLeak(); } else if (SND.vid) { SND.stop(); syncSnd(); } else $('.top').classList.remove('on-stage');
   observeReveals();
   $('#mnav').classList.remove('open');
 }
