@@ -432,9 +432,9 @@ footer img{height:30px;width:auto;opacity:.8}
 
 .x-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.85)}
 .x-stage .x-bg::after{background:linear-gradient(90deg,rgba(16,15,14,.9) 0%,rgba(16,15,14,.5) 42%,rgba(16,15,14,0) 75%),linear-gradient(0deg,#100F0E 1%,rgba(16,15,14,0) 35%)}
-.x-intent{margin-top:30px;max-width:720px;opacity:0;animation:fadeIn .8s .55s var(--ease-out) forwards}
-.x-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(16,15,14,.7);border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:12px}
-.x-tab{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:15px;cursor:pointer;transition:background-color .2s var(--ease-out),color .2s}
+.x-intent{margin-top:28px;max-width:720px;opacity:0;animation:fadeIn .8s .55s var(--ease-out) forwards}
+.x-tabs{margin-bottom:22px!important;display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(16,15,14,.7);border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:12px}
+.x-tab{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:15px;cursor:pointer;transition:background-color .2s var(--ease-out),color .2s}
 .x-tab[aria-selected=true]{background:var(--fg);color:#14120F}
 .x-search{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;background:rgba(244,239,230,.96);color:#14120F}
 .x-search svg{color:#6b645a}
@@ -449,7 +449,7 @@ footer img{height:30px;width:auto;opacity:.8}
 .x-film-snd{position:absolute;right:max(22px,calc((100vw - var(--wrap))/2 + 22px));bottom:clamp(40px,7vh,84px);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(16,15,14,.6);color:var(--fg);font-weight:700;font-size:13px;cursor:pointer;backdrop-filter:blur(8px)}
 .x-film-snd[aria-pressed=true]{border-color:var(--gold);color:var(--gold-hi)}
 .x-cats{padding:28px 0 8px;background:#100F0E}
-.x-cat-g{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.x-cat-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .x-cat{display:grid;gap:4px;align-content:start;text-align:left;padding:16px;border-radius:16px;border:1px solid var(--line2);background:var(--surface);text-decoration:none;cursor:pointer;color:var(--fg);transition:border-color .2s,transform .14s var(--ease-out)}
 .x-cat:active{transform:scale(.98)}
 .x-cat svg{color:var(--gold);margin-bottom:8px;width:22px;height:22px}
@@ -983,22 +983,24 @@ function viewHome(){
     <div class="x-bg" aria-hidden="true"><video id="dx-film" src="img/dx-film.mp4" poster="img/dx-film-poster.jpg" muted loop playsinline autoplay preload="auto"></video></div>
     <canvas id="viz" aria-hidden="true"></canvas>
     <div class="wrap x-stage-in">
-      <h1 class="x-h1" aria-label="Where African music gets made, cleared and paid."><span class="ln"><span>Where African</span></span><span class="ln"><span>music gets made,</span></span><span class="ln"><span>cleared and paid.</span></span></h1>
-      <p class="x-lead">Artistes record, register and earn in one place. Brands, film-makers and promoters find cleared music and book the talent behind it.</p>
-      <div class="x-intent" role="group" aria-label="What brings you to DX">
-        <div class="x-tabs" role="tablist"><button role="tab" class="x-tab" data-intent="buy" aria-selected="${HI === 'buy'}">I need music</button><button role="tab" class="x-tab" data-intent="make" aria-selected="${HI === 'make'}">I make music</button></div>
-        <div class="x-intent-b">${heroIntent()}</div>
-      </div>
+      <div class="x-tabs" role="tablist" aria-label="What brings you to DX"><a role="tab" class="x-tab" href="#home" aria-selected="${HI === 'art'}">I'm an artiste</a><a role="tab" class="x-tab" href="#book-studio" aria-selected="${HI === 'studio'}">Book the studio</a></div>
+      ${HI === 'art'
+        ? `<h1 class="x-h1" aria-label="Give DX your music once."><span class="ln"><span>Give DX</span></span><span class="ln"><span>your music</span></span><span class="ln"><span>once.</span></span></h1>
+      <p class="x-lead">DX organises it, releases it, accounts for what it earns and takes it to the people who want to use it or work with you.</p>`
+        : `<h1 class="x-h1" aria-label="Record it right at DX Studio Abuja."><span class="ln"><span>Record it right</span></span><span class="ln"><span>at DX Studio</span></span><span class="ln"><span>Abuja.</span></span></h1>
+      <p class="x-lead">Record, mix and master with the team that registers, releases and pitches your song. Every session ends with credits and splits agreed and the song filed in the DX catalogue.</p>`}
+      <div class="x-intent"><div class="x-intent-b">${heroIntent()}</div></div>
     </div>
     <button class="x-film-snd" data-snd aria-label="Play the DX sound">${ic('music')}<span class="snd-t">Sound off</span></button>
   </section>
 
   <section class="x-cats" aria-label="Browse DX">
-    <div class="wrap"><div class="x-cat-g">${[['music','Sync for film and TV','Cleared songs, quoted fast','#catalogue','pitch'],['megaphone','Brand campaigns','Music, appearances, content',null,'campaign'],['ticket','Live bookings','Artistes for your stage',null,'booking'],['mic','Studio sessions','Record in Abuja','#studio',null],['shield','Rights and royalties','Splits, ISRC, publishing','#leak',null],['upload','Release and distribution','Every store, one record','#t-broken-souls--release',null]].map(([i, h, p2, href, buy]) => href ? `<a class="x-cat" href="${href}" ${buy === 'pitch' ? 'data-hchip="pitch"' : ''}>${ic(i)}<b>${h}</b><span>${p2}</span></a>` : `<button class="x-cat" data-buy="${buy}">${ic(i)}<b>${h}</b><span>${p2}</span></button>`).join('')}</div></div>
+    <div class="wrap"><div class="x-cat-g">${(HI === 'art' ? [['user','Free','Your profile and catalogue, and what is missing','#t-broken-souls--tiers',null],['shield','Rights','Credits, splits and registration, reviewed by DX','#t-broken-souls--tiers',null],['globe','Global','Rights plus pitching to brands, film and stages','#t-broken-souls--tiers',null],['upload','Distribution','Release through DX, with plays and earnings reported','#t-broken-souls--release',null]] : [['mic','Starter','One session, a rough mix, song filed free','#studio',null],['music','Release','Record, mix, master, splits signed, released','#studio',null],['users','Artist','A production block, rights plan and A&R review','#studio',null],['file','Filed in DX','Every session ends in the DX catalogue','#t-night-session',null]]).map(([i, h, p2, href, buy]) => href ? `<a class="x-cat" href="${href}" ${buy === 'pitch' ? 'data-hchip="pitch"' : ''}>${ic(i)}<b>${h}</b><span>${p2}</span></a>` : `<button class="x-cat" data-buy="${buy}">${ic(i)}<b>${h}</b><span>${p2}</span></button>`).join('')}</div></div>
   </section>
 
   <div class="x-marquee" aria-hidden="true"><div class="tr">${[0,1].map(() => ['Abuja','Lagos','Accra','London','Houston','Johannesburg','Toronto','Nairobi','Paris','Dubai'].map((c, i) => `<span class="${i === 0 ? 'hi' : ''}">${c}</span>`).join('')).join('')}</div></div>
 
+  ${HI === 'art' ? `
   <section class="x-say" id="say">
     <div class="wrap">
       <p>${words('A song can travel from a studio in Abuja to twenty million ears in a year.')} ${words('The credits, the splits and the money rarely travel with it.')} ${words('DX makes them move together.', true)}</p>
@@ -1006,6 +1008,9 @@ function viewHome(){
     </div>
   </section>
 
+  ` : ''}
+
+  ${HI === 'art' ? `
   <section class="x-follow" id="follow" aria-label="Follow one song">
     <div class="x-pin">
       <canvas id="map" aria-hidden="true"></canvas>
@@ -1025,6 +1030,9 @@ function viewHome(){
   </section>
 
 
+  ` : ''}
+
+  ${HI === 'art' ? `
   <section class="x-leak" id="leak">
     <div class="wrap">
       <h2 class="x-big reveal">How much is your music leaking?</h2>
@@ -1049,6 +1057,9 @@ function viewHome(){
     </div>
   </section>
 
+  ` : ''}
+
+  ${HI === 'art' ? `
   <section class="x-art" id="art">
     <div class="wrap x-art-grid">
       <div class="x-collage reveal">
@@ -1072,8 +1083,10 @@ function viewHome(){
       </div>
     </div>
   </section>
+  ` : ''}
 
 
+  ${false ? `
   <section class="x-tour" id="tour">
     <div class="wrap">
       <div class="x-tour-h">
@@ -1084,24 +1097,9 @@ function viewHome(){
     </div>
   </section>
 
-  <section class="x-doors">
-    <div class="wrap">
-      <h2 class="x-big reveal">One record. Three ways in.</h2>
-      <p class="x-sub reveal">The artiste, the buyer and the DX team all look at the same song. Each one sees exactly what they can do with it.</p>
-      <div class="x-dgrid">
-        <button class="x-door reveal" data-door="artiste"><h3>For artistes</h3><p>See every play, every payment and who it went to. Choose what DX does for you.</p>
-          <span class="x-mock"><span class="r"><span class="muted">Your share, Q3 2026</span><span class="sample">Sample</span></span><span class="big">${ngn(statementCalc(REC['broken-souls'].statement).netN * .6)}</span><span class="bar"><i style="width:60%"></i></span><span class="r"><span>Broken Souls</span><b class="p-ok pill">Paid 12 Dec</b></span></span>
-          <span class="go">Open as Tiimie ${ic('chev')}</span></button>
-        <button class="x-door reveal" data-door="buyer"><h3>For brands, film and promoters</h3><p>Find cleared music, book an artiste or brief a campaign. DX answers in 48 hours.</p>
-          <span class="x-mock"><span class="r"><b>Use a song</b><span class="pill p-ok">Can pitch</span></span><span class="r"><b>Book Tiimie</b><span class="pill p-gold">Dates open</span></span><span class="r"><b>Discuss a campaign</b><span class="pill p-gold">Brief us</span></span></span>
-          <span class="go">Open as a buyer ${ic('chev')}</span></button>
-        <button class="x-door reveal" data-door="dx"><h3>For the DX team</h3><p>Every request lands in one queue, with an owner, a due date and the rights check done.</p>
-          <span class="x-mock">${Q.slice(0, 3).map(x => `<span class="r"><span>${esc(x.title.length > 30 ? x.title.slice(0, 29) + '…' : x.title)}</span>${stPill(x.st)}</span>`).join('')}</span>
-          <span class="go">Open as DX ${ic('chev')}</span></button>
-      </div>
-    </div>
-  </section>
+  ` : ''}
 
+  ${true ? `
   <section class="x-studio">
     <img src="img/studio.jpg" alt="" loading="lazy">
     <div class="wrap">
@@ -1117,6 +1115,9 @@ function viewHome(){
   </section>
 
 
+  ` : ''}
+
+  ${HI === 'art' ? `
   <section class="x-next" id="next">
     <div class="wrap x-next-g">
       <div class="reveal"><h2 class="x-big">Who's next?</h2><p class="x-sub">Tiimie was the first. DX A&amp;R listens to every demo, and the best ones get studio time in Abuja, a cleared catalogue and a commercial sprint of their own.</p>
@@ -1125,6 +1126,9 @@ function viewHome(){
     </div>
   </section>
 
+  ` : ''}
+
+  ${HI === 'art' ? `
   <section class="x-cmp">
     <div class="wrap">
       <h2 class="x-big reveal">An upload pipe sends your song out. DX brings the money home.</h2>
@@ -1135,12 +1139,26 @@ function viewHome(){
     </div>
   </section>
 
+  ` : ''}
+
+  ${false ? `
+  <section class="x-cmp">
+    <div class="wrap">
+      <h2 class="x-big reveal">Licensing African music shouldn't take months.</h2>
+      <div class="x-vs">
+        <div class="them reveal"><h3>The usual way</h3><ul>${['Chase managers, labels and co-writers one by one','Nobody can say who owns what','Weeks before a yes, then a surprise claim','No way to book the artiste in the same deal'].map(x => `<li>${ic('x')}<span>${x}</span></li>`).join('')}</ul></div>
+        <div class="us reveal"><h3>Through DX</h3><ul>${['Every song cleared at source, splits signed in the studio','One record shows who controls each right','A rights-checked answer within 48 hours','Music, appearance and performance in one quote','Pay in naira or dollars'].map(x => `<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul></div>
+      </div>
+    </div>
+  </section>
+  ` : ''}
+
   <section class="x-end" id="end">
     <canvas id="viz2" aria-hidden="true"></canvas>
     <div class="wrap">
       <h2>Hit songs fade. <span>Infrastructure stays.</span></h2>
       <p>DX is building the business layer for African music, starting with Tiimie and DX Studio Abuja.</p>
-      <div class="x-cta"><a class="btn btn-gold btn-lg" href="#catalogue">Enter the catalogue</a><button class="btn btn-ghost btn-lg" id="x-share">${ic('upload')} Share this</button></div>
+      <div class="x-cta">${HI === 'art' ? '<button class="btn btn-gold btn-lg" data-buy="demo">Join DX free</button>' : '<button class="btn btn-gold btn-lg" data-studio-book="Release">Book a session</button>'}<button class="btn btn-ghost btn-lg" id="x-share">${ic('upload')} Share this</button></div>
     </div>
   </section>
   ${footer()}`;
@@ -1165,10 +1183,10 @@ function updateLeak(){
   $('#lk-amt').textContent = ngn(miss); $('#lk-base').textContent = ngn(base);
   $('#lk-bars').innerHTML = parts.map(([k, v]) => `<div><span>${k}</span><span>${ngn(v)}</span><span class="bar"><i style="width:${v / max * 100}%"></i></span></div>`).join('');
 }
-let HI = 'buy';
-const heroIntent = () => HI === 'buy' ? `<form class="x-search" id="hero-search" role="search"><span class="sr">Search the DX catalogue</span>${ic('search')}<input id="hq" type="search" placeholder="Search songs, sounds or artistes" autocomplete="off" enterkeyhint="search"><button class="btn btn-gold" type="submit">Search catalogue</button></form>
-        <div class="x-chips2">${[['Cleared for sync','pitch',''],['Afro-fusion','all','afro-fusion'],['Unreleased first listens','unreleased',''],['Book an artiste','book','']].map(([l, f, q]) => `<button type="button" data-hchip="${f}" data-hq="${q}">${l}</button>`).join('')}</div>`
-        : `<div class="x-make"><button class="btn btn-gold btn-lg" data-buy="demo">${ic('mic')} Join DX, send your music</button><a class="btn btn-ghost btn-lg" href="#studio">Book Studio Abuja</a><a class="link" href="#leak">See what your music is leaking</a></div>`;
+let HI = 'art';
+const heroIntent = () => HI === 'art'
+  ? `<div class="x-make"><button class="btn btn-gold btn-lg" data-buy="demo">${ic('mic')} Join DX free</button><a class="btn btn-ghost btn-lg" href="#t-broken-souls--tiers" data-role-go="artiste">See the plans</a><a class="link" href="#leak">What is your music leaking?</a></div>`
+  : `<div class="x-make"><button class="btn btn-gold btn-lg" data-studio-book="Release">${ic('mic')} Book a session</button><a class="btn btn-ghost btn-lg" href="#studio">See the studio</a></div>`;
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 const FOLLOW = [
@@ -1708,7 +1726,7 @@ let tT; function toast(m){ const t = $('#toast'); t.innerHTML = ic('check') + '<
 /* ---------- Router ---------- */
 function parse(){
   const h = decodeURIComponent(location.hash.slice(1));
-  if (!h || h === 'home') return [];
+  if (!h || h === 'home' || h === 'book-studio') return [];
   if (h === 'catalogue' || h === 'queue' || h === 'studio') return [h];
   if (h === 'tiimie') return ['artist', 'tiimie'];
   if (h.startsWith('tiimie-')) return ['artist', 'tiimie', h.slice(7)];
@@ -1719,7 +1737,7 @@ let lastKey = '';
 function render(){
   const [a, b, c] = parse();
   let html, nav = '';
-  if (!a) html = viewHome();
+  if (!a) { HI = location.hash === '#book-studio' ? 'studio' : 'art'; html = viewHome(); }
   else if (a === 'catalogue') { html = viewCatalogue(); nav = 'catalogue'; }
   else if (a === 'artist') { html = viewArtist(c || 'overview'); nav = 'artist'; }
   else if (a === 'track') { html = viewTrack(b, c); nav = 'catalogue'; }
@@ -1775,7 +1793,7 @@ function startMeter(){
 /* ---------- Events ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('button, a'); if (!t) { if (e.target === scrim) { closeSheet(); closeLb(); } return; }
-  if (t.dataset.intent) { HI = t.dataset.intent; $$('.x-tab').forEach(x => x.setAttribute('aria-selected', x.dataset.intent === HI)); $('.x-intent-b').innerHTML = heroIntent(); setTimeout(() => $('#hq')?.focus({ preventScroll:true }), 30); return; }
+  if (false && t.dataset.intent) { HI = t.dataset.intent; $$('.x-tab').forEach(x => x.setAttribute('aria-selected', x.dataset.intent === HI)); $('.x-intent-b').innerHTML = heroIntent(); setTimeout(() => $('#hq')?.focus({ preventScroll:true }), 30); return; }
   if (t.dataset.hchip) { const f = t.dataset.hchip; if (f === 'book') { openSheet('booking'); return; } CQ = { q:t.dataset.hq || '', f:f === 'all' ? 'all' : f }; if (t.tagName === 'A') return; location.hash = '#catalogue'; return; }
   if (t.id === 'artist-play') { const v = $('#artist-vid'); const on = v.muted; if (on && SND.on) { SND.stop(); syncSnd(); } if (on) v.currentTime = 0; v.muted = !on; v.play().catch(() => {}); t.innerHTML = (on ? PAUSE : PLAY) + `<span>${on ? 'Playing Tiimie' : 'Play Tiimie, live'}</span>`; return; }
   if (t.hasAttribute('data-snd')) { const v = $('#artist-vid'); if (v && !v.muted && !SND.on) { v.muted = true; const b2 = $('#artist-play'); if (b2) b2.innerHTML = PLAY + '<span>Play Tiimie, live</span>'; } SND.toggle(); syncSnd(); return; }
@@ -1787,6 +1805,7 @@ document.addEventListener('click', e => {
   if (t.dataset.go) { location.hash = t.dataset.go; return; }
   if (t.dataset.buy) { openSheet(t.dataset.buy, t.dataset.track, { date:t.dataset.date, city:t.dataset.city, leak:t.dataset.pre === 'leak' }); return; }
   if (t.closest('[data-lk]')) { const g = t.closest('[data-lk]'); LK[g.dataset.lk] = +t.dataset.v; $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === t)); updateLeak(); return; }
+  if (t.dataset.studioBook) { location.hash = '#studio'; return; }
   if (t.dataset.studio) { toast(`Simulated: ${t.dataset.studio} session request noted`); return; }
   if (t.hasAttribute('data-close')) { closeSheet(); return; }
   if (t.id === 'see-queue') { closeSheet(); S.role = 'dx'; store.set('role','dx'); QF = 'all'; location.hash = '#queue'; if (parse()[0] === 'queue') render(); toast('Viewing as the DX team'); return; }
