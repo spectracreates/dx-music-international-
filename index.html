@@ -286,6 +286,10 @@ fieldset{border:0;margin:0;padding:0}
 .lv::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.3}}
 h2.sm{font-size:clamp(24px,2.6vw,32px);font-stretch:90%;margin-bottom:16px}
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.svc li{border:1px solid rgba(21,19,15,.14);border-radius:16px;padding:22px;background:#fff}.svc b{background:var(--y);border-radius:999px;padding:4px 12px;font-size:13px}.svc h3{margin:16px 0 8px;font-size:20px}.svc p{margin:0 0 14px;color:var(--muted)}.svc small{font-weight:700}.also{margin-top:24px;max-width:70ch}
+.sec.dark{background:#15130F;color:#F4EFE6}.dark .shead p,.dark .svc p{color:#BDB5A6}.dark .svc{position:relative;counter-reset:n}.dark .svc li{background:#201D18;border-color:#35312A;transition:transform .25s var(--ease),border-color .25s}.dark .svc li::before{counter-increment:n;content:counter(n,decimal-leading-zero);display:block;font-size:64px;font-weight:800;line-height:1;color:var(--y);margin-bottom:18px}.dark .svc b{color:#15130F}@media (hover:hover){.dark .svc li:hover{transform:translateY(-6px);border-color:var(--y)}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.svc li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes rise{from{opacity:0;translate:0 50px}}}}
+@media (min-width:861px){.demo{left:auto;right:16px;transform:none}}
 </style>
 </head>
 <body>
@@ -338,6 +342,14 @@ h2.sm{font-size:clamp(24px,2.6vw,32px);font-stretch:90%;margin-bottom:16px}
     </div>
   </div>
 
+  <section class="sec dark" id="tech">
+    <div class="wrap">
+      <div class="shead"><div><h2>What DX Creative Tech does</h2><p>We help people who make music look after it and earn from it, and help people who need music use it properly. It is for artistes, songwriters, producers and labels.</p></div></div>
+      <ul class="svc"><li><b>Keep</b><h3>Organise your music</h3><p>Your songs, artwork and credits in one place. We show you what is missing.</p><small>Free</small></li><li><b>Protect</b><h3>Confirm who owns what</h3><p>We check credits, chase missing signatures and help register your songs.</p><small>DX Rights</small></li><li><b>Earn</b><h3>Pitch your songs</h3><p>We offer approved songs to brands, ad agencies, film producers and show promoters.</p><small>DX Global</small></li><li><b>Release</b><h3>Put your music out</h3><p>We deliver to streaming platforms and show what each contributor earned.</p><small>DX Distribution, optional</small></li></ul>
+      <p class="also"><strong>Need music or an artiste?</strong> Brands and event teams can search songs, request a licence or book a performance. <strong>Need to record?</strong> DX Studio Abuja is part of DX.</p>
+    </div>
+  </section>
+
   <section class="sec alt" id="catalogue">
     <div class="wrap">
       <div class="shead"><div><h2>Explore the DX Catalogue</h2><p>Inspect verified African artistes, listen to approved tracks, and check real time licensing availability.</p></div></div>
@@ -351,7 +363,7 @@ h2.sm{font-size:clamp(24px,2.6vw,32px);font-stretch:90%;margin-bottom:16px}
       </div>
       <div class="basket">
         <article class="artist">
-          <div class="ph"><img src="img/tiimie-portrait.jpg" alt="Tiimie" loading="lazy"><span class="badge">Featured DX Artiste</span></div>
+          <div class="ph"><img src="img/tiimie-portrait.jpg" alt="Tiimie" loading="lazy"><span class="badge">Artiste spotlight</span></div>
           <div class="bd">
             <h3>Tiimie</h3>
             <p class="tag">Afro fusion singer, songwriter, and live performer</p>
@@ -540,7 +552,7 @@ const trackCard=(k,buyer)=>{const t=T[k];return `<article class="trk" data-k="${
 </article>`};
 
 /* hero */
-const HERO={buy:{e:"THE CURATED AFRICAN MUSIC CATALOGUE",h:"Rights cleared African music and talent. Ready for your next brief.",s:"Stop chasing unsigned producers or guessing who owns a song. Preview verified tracks, check instant clearance status, license music, or book live appearances under one DX agreement.",
+const HERO={buy:{e:"THE CURATED AFRICAN MUSIC CATALOGUE",h:"African music. Owned, cleared, paid.",s:"DX Creative Tech helps music people protect and earn from their work, and helps brands use it properly. Preview verified tracks, check instant clearance status, license music, or book live appearances under one DX agreement.",
   b:`<button class="btn y" type="button" data-scroll="catalogue">Browse Cleared Catalogue</button><button class="btn ghost" type="button" data-req="license">Submit a Music Brief</button>`},
  cre:{e:"RIGHTS, CATALOGUE &amp; COMMERCIAL ACCESS",h:"Protect your music rights. Trace every Naira and Dollar you earn.",s:"Give DX your music once. Lock your contributor splits, verify global registrations, and get pitched directly to brands, film producers, and event promoters, whether you distribute with DX or elsewhere.",
   b:`<a class="btn y" href="#artiste-dashboard">Explore Artiste Experience</a><a class="btn ghost" href="#signup">Create Free Account</a>`}};
