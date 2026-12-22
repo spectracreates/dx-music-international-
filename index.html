@@ -290,6 +290,8 @@ h2.sm{font-size:clamp(24px,2.6vw,32px);font-stretch:90%;margin-bottom:16px}
 .sec.dark{background:#15130F;color:#F4EFE6}.dark .shead p,.dark .svc p{color:#BDB5A6}.dark .svc{position:relative;counter-reset:n}.dark .svc li{background:#201D18;border-color:#35312A;transition:transform .25s var(--ease),border-color .25s}.dark .svc li::before{counter-increment:n;content:counter(n,decimal-leading-zero);display:block;font-size:64px;font-weight:800;line-height:1;color:var(--y);margin-bottom:18px}.dark .svc b{color:#15130F}@media (hover:hover){.dark .svc li:hover{transform:translateY(-6px);border-color:var(--y)}}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.svc li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes rise{from{opacity:0;translate:0 50px}}}}
 @media (min-width:861px){.demo{left:auto;right:16px;transform:none}}
+@media (max-width:760px){.hdr .wrap{flex-wrap:wrap;height:auto;padding-top:14px;row-gap:8px}.hdr .nav{display:flex!important;order:3;width:100%;gap:18px;font-size:13px;padding-bottom:10px;overflow-x:auto;white-space:nowrap}
+.tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%;min-width:0!important}.tbl thead{display:none}.tbl tr{padding:12px 0;border-bottom:1px solid rgba(21,19,15,.14)}.tbl td{border:0;padding:4px 14px;white-space:normal}.tbl td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;opacity:.6}}
 </style>
 </head>
 <body>
@@ -552,9 +554,9 @@ const trackCard=(k,buyer)=>{const t=T[k];return `<article class="trk" data-k="${
 </article>`};
 
 /* hero */
-const HERO={buy:{e:"THE CURATED AFRICAN MUSIC CATALOGUE",h:"African music. Owned, cleared, paid.",s:"DX Creative Tech helps music people protect and earn from their work, and helps brands use it properly. Preview verified tracks, check instant clearance status, license music, or book live appearances under one DX agreement.",
+const HERO={buy:{e:"THE CURATED AFRICAN MUSIC CATALOGUE",h:"Cleared African music and talent ready for your next project.",s:"Stop guessing who owns what. Preview verified tracks, check instant clearance status, license music, or book live appearances under one DX agreement.",
   b:`<button class="btn y" type="button" data-scroll="catalogue">Browse Cleared Catalogue</button><button class="btn ghost" type="button" data-req="license">Submit a Music Brief</button>`},
- cre:{e:"RIGHTS, CATALOGUE &amp; COMMERCIAL ACCESS",h:"Protect your music rights. Trace every Naira and Dollar you earn.",s:"Give DX your music once. Lock your contributor splits, verify global registrations, and get pitched directly to brands, film producers, and event promoters, whether you distribute with DX or elsewhere.",
+ cre:{e:"RIGHTS, CATALOGUE &amp; COMMERCIAL ACCESS",h:"Protect your music rights. Trace every Naira and Dollar you earn.",s:"Your music with DX means clear rights, global registrations, and transparent royalty payments.",
   b:`<a class="btn y" href="#artiste-dashboard">Explore Artiste Experience</a><a class="btn ghost" href="#signup">Create Free Account</a>`}};
 const HOW={buy:[["01. Discover","Search verified music and talent","Browse curated artistes, watch live performance clips, and see which tracks are already cleared for commercial use."],["02. Request","Send one brief for music or live shows","Tell us your project, budget, and deadline. Request a song license, a live performance, or a combined brand campaign in minutes."],["03. Close","Clear rights and pay under one agreement","Our commercial desk confirms all permissions, issues a single contract, and delivers broadcast ready audio files fast."]],
  cre:[["01. Organise","Bring your music into one clean record","Upload unreleased audio or link songs already live on Spotify and Audiomack. Keep your existing distributor or release through DX."],["02. Protect","Lock splits and confirm ownership","Record who wrote, produced, and owns each track. DX flags missing paperwork and handles registration filings so your royalties do not leak."],["03. Earn","Get pitched and trace every payout","Eligible tracks enter our buyer catalogue for film, ad, and show opportunities. Every statement shows gross income, DX fees, and exact contributor shares."]]};
@@ -618,13 +620,12 @@ const TABS=[
   <dl><div><dt>Status</dt><dd>Waiting for permission.</dd></div><div><dt>What is missing</dt><dd>Co writer Tunde has not confirmed his 25% songwriting split.</dd></div><div><dt>Next Action</dt><dd>Automated WhatsApp reminder sent. DX Rights Desk following up before Friday.</dd></div></dl>
   <button class="btn sm" type="button" id="remind" style="margin-top:18px">Send Reminder Now</button></div>
 </div>`,
-()=>`<div class="row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px"><span class="sample">Sample Pilot Record: DX Reconciled Statement</span><span class="pill n">Broken Souls</span></div>
+()=>`<div class="row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px"><span class="sample">Sample Pilot Record: Songwriting Income Statement</span><span class="pill n">Broken Souls</span></div>
 <p class="intro">See exactly where your money came from, what DX deducted, and what each contributor receives.</p>
 <div class="grid4 num"><div class="stat"><small>Total Revenue Reported</small><strong>₦1,450,000</strong></div><div class="stat"><small>Cash Received by DX</small><strong>₦1,450,000</strong></div><div class="stat"><small>DX Admin &amp; Commercial Fee (15%)</small><strong>₦217,500</strong></div><div class="stat hl"><small>Net Distributable Pool</small><strong>₦1,232,500</strong></div></div>
 <div class="tbl" style="margin-top:16px"><table><thead><tr><th>Contributor</th><th>Share</th><th>Amount</th><th>Status</th></tr></thead><tbody class="num">
- <tr><td><strong>Tiimie</strong><small>Lead Artiste &amp; Co Writer</small></td><td>65%</td><td>₦801,125</td><td><span class="pill g">Paid to Bank Account</span></td></tr>
- <tr><td><strong>Producer K</strong><small>Producer &amp; Co Writer</small></td><td>25%</td><td>₦308,125</td><td><span class="pill g">Paid to Bank Account</span></td></tr>
- <tr><td><strong>Session Guitarist</strong><small>Featured Musician</small></td><td>10%</td><td>₦123,250</td><td><span class="pill a">Scheduled for Friday</span></td></tr>
+ <tr><td><strong>Tiimie</strong><small>Lead Artiste &amp; Co Writer</small></td><td>50%</td><td>₦616,250</td><td><span class="pill g">Paid to Bank Account</span></td></tr>
+ <tr><td><strong>Producer K</strong><small>Producer &amp; Co Writer</small></td><td>50%</td><td>₦616,250</td><td><span class="pill g">Paid to Bank Account</span></td></tr>
 </tbody></table></div>`,
 ()=>`<p class="intro">Start free to organise your music, or let the DX team handle paperwork, registrations, and buyer pitching for you.</p>
 <div class="grid2 plans">
@@ -694,5 +695,6 @@ function route(){let h=location.hash.slice(1);if(!ROUTES.includes(h))h="home";
 addEventListener("hashchange",route);route();
 })();
 </script>
+<script>(()=>{const label=()=>document.querySelectorAll('.tbl table').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{if(i&&r.cells.length===h.length)c.dataset.l=h[i]}))});label();new MutationObserver(label).observe(document.body,{childList:true,subtree:true})})()</script>
 </body>
 </html>
