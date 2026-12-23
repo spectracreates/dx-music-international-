@@ -297,13 +297,14 @@ h2.sm{font-size:clamp(24px,2.6vw,32px);font-stretch:90%;margin-bottom:16px}
 .vid{display:block;width:100%;max-width:960px;margin:0 auto;border-radius:20px;background:#000;aspect-ratio:16/9}
 .faq{max-width:820px}.faq details{border-top:1px solid rgba(21,19,15,.16);padding:6px 0}.faq details:last-child{border-bottom:1px solid rgba(21,19,15,.16)}.faq summary{cursor:pointer;font-weight:700;font-size:19px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::after{content:"+";font-size:24px}.faq details[open] summary::after{content:"\2212"}.faq p{margin:0 0 18px;color:var(--muted);max-width:62ch}
 .myr{display:grid;gap:14px;margin-top:14px}.trk{border:0!important;background:none!important;box-shadow:none!important;list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0}.trk li{padding:6px 14px;border-radius:999px;background:#E8E2D4;font-size:13px;font-weight:700;opacity:.7}.trk li.on{background:var(--y);opacity:1}.adv{margin-top:6px;display:block}
+@media (max-width:430px){.hdr .wrap{gap:10px;padding-left:14px;padding-right:14px}.brand{font-size:14px;gap:7px}.brand img{height:24px}.hdr .act .btn{padding:10px 14px;font-size:14px}}
 </style>
 </head>
 <body>
 
 <header class="hdr">
   <div class="wrap">
-    <a class="brand" href="#home"><img src="img/dx-logo.png" alt="" width="60" height="30">DX Creative Tech</a>
+    <a class="brand" href="#home"><img src="img/dx-logo.png" alt="" width="60" height="30">DX Music International</a>
     <nav class="nav" aria-label="Main">
       <a href="#home" data-scroll="catalogue">Catalogue</a>
       <a href="#home" data-scroll="studio">DX Studio Abuja</a>
@@ -351,7 +352,7 @@ h2.sm{font-size:clamp(24px,2.6vw,32px);font-stretch:90%;margin-bottom:16px}
 
   <section class="sec dark" id="tech">
     <div class="wrap">
-      <div class="shead"><div><h2>What DX Creative Tech does</h2><p>We help people who make music look after it and earn from it, and help people who need music use it properly. It is for artistes, songwriters, producers and labels.</p></div></div>
+      <div class="shead"><div><h2>What DX Music International does</h2><p>We help people who make music look after it and earn from it, and help people who need music use it properly. It is for artistes, songwriters, producers and labels.</p></div></div>
       <ul class="svc"><li><b>Keep</b><h3>Organise your music</h3><p>Your songs, artwork and credits in one place. We show you what is missing.</p><small>Free</small></li><li><b>Protect</b><h3>Confirm who owns what</h3><p>We check credits, chase missing signatures and help register your songs.</p><small>DX Rights</small></li><li><b>Earn</b><h3>Pitch your songs</h3><p>We offer approved songs to brands, ad agencies, film producers and show promoters.</p><small>DX Global</small></li><li><b>Release</b><h3>Put your music out</h3><p>We deliver to streaming platforms and show what each contributor earned.</p><small>DX Distribution, optional</small></li></ul>
       <p class="also"><strong>Need music or an artiste?</strong> Brands and event teams can search songs, request a licence or book a performance. <strong>Need to record?</strong> DX Studio Abuja is part of DX.</p>
     </div>
@@ -416,13 +417,13 @@ h2.sm{font-size:clamp(24px,2.6vw,32px);font-stretch:90%;margin-bottom:16px}
   </section>
   <section class="sec" id="faq"><div class="wrap"><div class="shead"><div><h2>Questions, answered simply</h2></div></div><div class="faq"><details><summary>Why not just use DistroKid or TuneCore?</summary><p>Those tools deliver a song to streaming platforms. DX also looks after the paperwork behind it: who owns what, registrations, and finding people who want to use the music or book the artiste.</p></details><details><summary>Do I have to leave my current distributor?</summary><p>No. Link songs that are already released and keep your distributor. Releasing through DX is optional.</p></details><details><summary>How do buyers know a song is cleared?</summary><p>Every song shows a plain status. Cleared and Ready means ownership and permissions are confirmed. Action Needed means one thing is still missing, and we show what.</p></details><details><summary>How do I see what a song earns?</summary><p>Each statement shows the money reported, the DX fee and each person's share, so every amount can be traced.</p></details><details><summary>Is the data on this page real?</summary><p>Items marked Sample Pilot Record are examples for the demo. They are not audited statements.</p></details></div></div></section>
 
-  <footer class="foot"><div class="wrap"><span>DX Creative Tech. DX Music International, Abuja.</span><span>Sample Pilot Record data shown for the demo.</span></div></footer>
+  <footer class="foot"><div class="wrap"><span>DX Music International, Abuja.</span><span>Sample Pilot Record data shown for the demo.</span></div></footer>
 </section>
 
 <!-- SCREEN 2 -->
 <section class="view" id="v-signup">
   <div class="wrap">
-    <div class="page-h"><h1>Join DX Creative Tech</h1><p>Choose how you want to use DX today.</p></div>
+    <div class="page-h"><h1>Join DX Music International</h1><p>Choose how you want to use DX today.</p></div>
     <div class="paths">
       <article class="path dk">
         <span class="k">PATH A</span>
@@ -682,7 +683,7 @@ const KEY="dx-demo-briefs";
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}};
 const TYPE={license:"License",book:"Live Launch Appearance",campaign:"Brand Campaign"};
 const CLR={bs:"Master & Publishing Verified (Cleared to Quote)",pp:"Publishing split pending (Quote after co writer confirms)",ma:"Splits locked at session (Cleared to Quote)"};
-const BR=["New: Ready to Quote","Clearance Checked","Quote Sent","Deal Closed"],BRB=["Sent to DX","Rights checked","Quote sent","Deal closed"],ST=["New Session Request","Slot Confirmed","Session Done","Onboarded to DX Creative Tech"];
+const BR=["New: Ready to Quote","Clearance Checked","Quote Sent","Deal Closed"],BRB=["Sent to DX","Rights checked","Quote sent","Deal closed"],ST=["New Session Request","Slot Confirmed","Session Done","Onboarded to DX Music International"];
 const save=b=>localStorage.setItem(KEY,JSON.stringify(b.slice(0,6)));
 function renderMy(){const el=$("#myreq");if(!el)return;const b=load().filter(r=>r.type!=="studio");
  el.innerHTML=b.length?`<h2 class="sm" style="margin-top:46px">Your requests</h2><div class="myr">${b.map(r=>{const s=r.s||0;return `<div class="box"><strong>${T[r.track].name}: ${TYPE[r.type]}</strong><small>${esc(r.bud||"")}${r.dl?" | Deadline: "+esc(r.dl):""}</small><ol class="trk">${BRB.map((l,k)=>`<li class="${k<=s?"on":""}">${l}</li>`).join("")}</ol></div>`}).join("")}</div>`:""}
